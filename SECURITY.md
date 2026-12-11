@@ -42,9 +42,12 @@ Consideramos relevantes problemas como:
 
 Não divulgue a falha publicamente antes da correção.
 
+Problemas que **não** são de segurança (número recusado, botão que não funciona, erro de visual) devem ir pelo modelo [Relato de bug](https://github.com/gerivanc/ZapDirect/issues/new?template=bug_report.md).
+
 ## 📚 Recursos adicionais
 
 - 🌐 Site: https://zap.gerivan.me/
 - 📁 Repositório: https://github.com/gerivanc/ZapDirect/
+- 🔐 security.txt (RFC 9116): https://zap.gerivan.me/.well-known/security.txt
 - [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)
 - [Documentação do GitHub Pages](https://docs.github.com/pages)
