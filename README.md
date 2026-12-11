@@ -1,24 +1,67 @@
-# 📱 ZapDirect - WhatsApp sem salvar contato
+<div align="center">
 
-**Abra uma conversa no WhatsApp a partir de qualquer número, no formato que você já tem em mãos. Nada é salvo na agenda e nenhum dado sai do seu navegador.**
+<img src="docs/favicon.svg" alt="" width="96" height="96">
 
-🌐 **Site oficial:** https://zap.gerivan.me/
+# ZapDirect
 
-<p>
-  <img alt="Status" src="https://img.shields.io/badge/status-online-25D366">
-  <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue">
-  <img alt="Sem backend" src="https://img.shields.io/badge/backend-nenhum-inactive">
-  <img alt="CSP" src="https://img.shields.io/badge/CSP-hash%20SHA--256-1B2A8C">
-  <img alt="Mobile first" src="https://img.shields.io/badge/mobile--first-sim-128C7E">
-</p>
+### *Do número ao WhatsApp, sem salvar contato. Cole o celular do jeito que ele chegou até você e a conversa abre na hora.*
+
+[![Site](https://img.shields.io/badge/site-zap.gerivan.me-FFCF3A?style=for-the-badge&labelColor=1B2A8C)](https://zap.gerivan.me/)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/gerivanc/ZapDirect/static.yml?branch=main&style=for-the-badge&label=deploy&labelColor=1B2A8C)](https://github.com/gerivanc/ZapDirect/actions/workflows/static.yml)
+[![Hospedagem](https://img.shields.io/badge/hospedagem-GitHub%20Pages-25D366?style=for-the-badge&logo=github&labelColor=1B2A8C)](https://pages.github.com/)
+[![Servidor](https://img.shields.io/badge/servidor-nenhum-FFCF3A?style=for-the-badge&labelColor=1B2A8C)](#-privacidade)
+[![CSP](https://img.shields.io/badge/CSP-hash%20SHA--256-25D366?style=for-the-badge&labelColor=1B2A8C)](#️-segurança-do-front-end)
+[![PWA](https://img.shields.io/badge/PWA-instalável-FFCF3A?style=for-the-badge&labelColor=1B2A8C)](#-funcionalidades)
+[![Licença MIT](https://img.shields.io/badge/licença-MIT-25D366?style=for-the-badge&labelColor=1B2A8C)](LICENSE)
+
+**🌐 Usar agora:** [**zap.gerivan.me**](https://zap.gerivan.me/)
+
+<img src="docs/og-image.png" alt="Ícone azul de balão de conversa com seta ao lado do título Do número ao WhatsApp, sem salvar contato" width="720">
+
+</div>
 
 ---
 
-## 📌 Visão geral
+## 📑 Sumário
 
-O **ZapDirect** resolve uma tarefa pequena e chata do dia a dia: falar com alguém no WhatsApp **sem adicionar o contato**. Você digita ou cola o número como ele chegou até você, por exemplo `(66) 99987-77-99`. O app limpa o número, confere o DDD e a quantidade de dígitos, monta o link oficial `wa.me` e abre a conversa no aplicativo do celular ou no WhatsApp Web do computador.
+1. [O que é](#-o-que-é)
+2. [O problema que ele resolve](#-o-problema-que-ele-resolve)
+3. [Demo ao vivo](#-demo-ao-vivo)
+4. [Funcionalidades](#-funcionalidades)
+5. [Como usar](#-como-usar)
+6. [Como o número é validado](#-como-o-número-é-validado)
+7. [Formatos aceitos](#-formatos-aceitos)
+8. [Estrutura do projeto](#️-estrutura-do-projeto)
+9. [Rodando localmente](#️-rodando-localmente)
+10. [Publicação no GitHub Pages](#️-publicação-no-github-pages)
+11. [Segurança do front-end](#️-segurança-do-front-end) e [recálculo dos hashes da CSP](#️-recalcular-os-hashes-da-csp)
+12. [Privacidade](#-privacidade)
+13. [ZapDirect vs. caminho tradicional](#-zapdirect-vs-caminho-tradicional)
+14. [Contribuindo](#-contribuindo)
+15. [Licença](#-licença)
 
-Tudo acontece **no navegador**. Não existe servidor, banco de dados, cadastro, cookies ou analytics: o número digitado vive só na memória da página e some quando a aba é fechada.
+---
+
+## 📌 O que é
+
+**ZapDirect** é um site gratuito que abre uma conversa no **WhatsApp** com qualquer número, **sem salvar o contato na agenda**. Você digita ou cola o número, por exemplo `(66) 99987-77-99`; o app limpa, confere o DDD e a quantidade de dígitos, monta o link oficial `wa.me` e abre a conversa no aplicativo do celular ou no WhatsApp Web do computador.
+
+- **Sem cadastro.** Não existe conta no ZapDirect.
+- **Sem servidor.** É um site estático no GitHub Pages: um único `index.html` com HTML, CSS e JavaScript puros, sem framework e sem dependências.
+- **Sem rastreamento.** Nenhum analytics, nenhum cookie, nenhuma fonte ou script de terceiros. A CSP impede até o próprio site de fazer requisições.
+- **Para qualquer país.** Brasil (+55) vem marcado e a lista traz mais 18 países; números com `+` ou `00` também funcionam.
+- **Instalável** no celular e no computador, como um aplicativo.
+
+## 🎯 O problema que ele resolve
+
+No Brasil, muita conversa começa com um número solto: o telefone de um anúncio, o contato do eletricista que o vizinho passou, o cliente que mandou o número por e-mail. Para responder no WhatsApp, o caminho de sempre é **salvar o contato**, esperar a lista atualizar, procurar o nome e só então escrever. A agenda fica cheia de “Fulano do anúncio” que você nunca mais vai usar.
+
+O ZapDirect encurta esse caminho:
+
+- **um campo só**, que aceita o número com parênteses, espaços, traços, `+55` ou `0055`;
+- **aviso na hora** quando falta o DDD, sobra dígito ou o celular parece estar sem o 9;
+- **mensagem inicial opcional**, para a conversa já abrir com o texto escrito;
+- **link pronto para copiar**, para usar em botões, assinaturas, bio ou QR Code.
 
 ## 🌐 Demo ao vivo
 
