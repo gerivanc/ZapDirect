@@ -37,8 +37,9 @@
 11. [Segurança do front-end](#️-segurança-do-front-end) e [recálculo dos hashes da CSP](#️-recalcular-os-hashes-da-csp)
 12. [Privacidade](#-privacidade)
 13. [ZapDirect vs. caminho tradicional](#-zapdirect-vs-caminho-tradicional)
-14. [Contribuindo](#-contribuindo)
-15. [Licença](#-licença)
+14. [Documentação do projeto](#-documentação-do-projeto)
+15. [Contribuindo](#-contribuindo)
+16. [Licença](#-licença)
 
 ---
 
@@ -68,6 +69,7 @@ O ZapDirect encurta esse caminho:
 - 🚀 **Aplicação:** https://zap.gerivan.me/
 - 📁 **Código-fonte:** https://github.com/gerivanc/ZapDirect/
 - 🐛 **Reportar problema ou sugerir melhoria:** https://github.com/gerivanc/ZapDirect/issues/new/choose
+- 📋 **Notas da versão:** [RELEASE.md](RELEASE.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
 - 👤 **Autor:** https://github.com/gerivanc/
 
 ## ✨ Funcionalidades
@@ -93,7 +95,7 @@ O ZapDirect encurta esse caminho:
 
 ## 🧠 Como o número é validado
 
-Toda a lógica está na função `analyze()` do `docs/index.html`.
+Toda a lógica está na função `analyze()` do `docs/index.html`. A explicação completa, com as mensagens exatas e exemplos gerados pelo próprio código, está no [ZAPDIRECTCALCULATION.md](ZAPDIRECTCALCULATION.md).
 
 | Situação | O que o app faz |
 | --- | --- |
@@ -120,7 +122,9 @@ O link final segue o formato oficial `https://wa.me/<DDI><número>?text=<mensage
 | `+55 66 99987-7799` | `+55 (66) 99987-7799` |
 | `0055 66 99987 7799` | `+55 (66) 99987-7799` |
 | `(11) 3456-7890` | `+55 (11) 3456-7890` |
-| `+351 912 345 678` | `+351912345678` |
+| `+351 912 345 678` (com Portugal +351 selecionado) | `+351912345678` |
+
+> ⚠️ **Problema conhecido:** com Brasil +55 selecionado, um número estrangeiro digitado com `+` é recusado. Escolha o país do número na lista. Detalhes nas [limitações conhecidas](ZAPDIRECTCALCULATION.md#-limitações-conhecidas).
 
 ## 🗂️ Estrutura do projeto
 
@@ -153,9 +157,13 @@ ZapDirect/
 │   └── sitemap.xml
 │
 ├── .gitignore
+├── CHANGELOG.md                     # histórico de versões (Keep a Changelog + SemVer)
+├── CONTRIBUTING.md                  # como contribuir: ambiente, padrões, CSP e testes
 ├── LICENSE
 ├── README.md
-└── SECURITY.md
+├── RELEASE.md                       # notas da versão atual
+├── SECURITY.md                      # como relatar vulnerabilidades
+└── ZAPDIRECTCALCULATION.md          # metodologia de cálculo da validação e do link
 ```
 
 Os ícones publicados trazem manifesto de procedência **C2PA** embutido.
@@ -238,9 +246,20 @@ Troque o valor correspondente em `script-src` e `style-src` na `<meta http-equiv
 | Funciona em Android, iPhone e computador | Depende | Sim (link `wa.me`) |
 | Precisa instalar app ou fazer cadastro | Não | Não |
 
+## 📚 Documentação do projeto
+
+| Arquivo | O que tem |
+|---|---|
+| [`RELEASE.md`](RELEASE.md) | Notas da versão atual, requisitos, instalação local, uso e como publicar uma nova versão |
+| [`CHANGELOG.md`](CHANGELOG.md) | Histórico de mudanças (Keep a Changelog + SemVer) |
+| [`ZAPDIRECTCALCULATION.md`](ZAPDIRECTCALCULATION.md) | Metodologia de cálculo: limpeza dos dígitos, `+` e `00`, DDI, regras de DDD e nono dígito, limite E.164, formatação, link `wa.me` e codificação da mensagem |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Como contribuir: ambiente, padrões de código, CSP por hash, visual e testes |
+| [`SECURITY.md`](SECURITY.md) | Como relatar vulnerabilidades e o modelo de segurança |
+| [Modelos de *issue*](https://github.com/gerivanc/ZapDirect/issues/new/choose) | Relato de bug e sugestão ou melhoria |
+
 ## 🤝 Contribuindo
 
-Issues e pull requests são bem-vindos. Descreva o problema, o formato de número envolvido e o navegador usado. Mudanças nas regras de validação devem vir com os exemplos correspondentes na tabela de formatos aceitos. Se mexer no CSS ou no JS, recalcule os hashes da CSP.
+Issues e pull requests são bem-vindos. Antes de começar, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Descreva o problema, o formato de número envolvido e o navegador usado. Mudanças nas regras de validação devem vir com os exemplos correspondentes na tabela de formatos aceitos. Se mexer no CSS ou no JS, recalcule os hashes da CSP.
 
 Toda *issue* parte de um modelo, porque as *issues* em branco estão desativadas:
 
