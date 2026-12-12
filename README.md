@@ -143,6 +143,7 @@ ZapDirect/
 │   │   └── security.txt             # contato de segurança (RFC 9116)
 │   ├── .nojekyll
 │   ├── 404.html                     # página "Essa conversa não existe"
+│   ├── privacidade.html             # Política de Privacidade e Termos de Uso (link no menu do site)
 │   ├── CNAME                        # zap.gerivan.me
 │   ├── index.html                   # site completo: HTML, CSS e JS embutidos
 │   ├── favicon.svg
@@ -160,6 +161,7 @@ ZapDirect/
 ├── CHANGELOG.md                     # histórico de versões (Keep a Changelog + SemVer)
 ├── CONTRIBUTING.md                  # como contribuir: ambiente, padrões, CSP e testes
 ├── LICENSE
+├── PRIVACIDADE-E-TERMOS.md          # Política de Privacidade e Termos de Uso (mesmo texto da página)
 ├── README.md
 ├── RELEASE.md                       # notas da versão atual
 ├── SECURITY.md                      # como relatar vulnerabilidades
@@ -202,7 +204,7 @@ O GitHub Pages não deixa definir cabeçalhos HTTP próprios. Por isso a políti
 | `base-uri`, `form-action`, `object-src` | `'none'` | Impede troca de `<base>`, envio de formulário e plugins |
 | `upgrade-insecure-requests` | — | Força HTTPS |
 
-Também ficam no `<head>` o `referrer` `no-referrer` (nenhum endereço de origem vaza ao abrir o WhatsApp) e o `color-scheme`. A `404.html` tem a própria CSP, com o hash do `<style>` dela.
+Também ficam no `<head>` o `referrer` `no-referrer` (nenhum endereço de origem vaza ao abrir o WhatsApp) e o `color-scheme`. A `404.html` e a `privacidade.html` têm a própria CSP, com o hash do `<style>` de cada uma; nenhuma das duas tem JavaScript.
 
 ### ⚠️ Recalcular os hashes da CSP
 
@@ -213,7 +215,7 @@ Depois de editar, gere os hashes novos a partir da pasta do repositório:
 ```bash
 python3 - <<'EOF'
 import re, hashlib, base64
-for arquivo in ("docs/index.html", "docs/404.html"):
+for arquivo in ("docs/index.html", "docs/404.html", "docs/privacidade.html"):
     html = open(arquivo, encoding="utf-8").read()
     for tag in ("style", "script"):
         for bloco in re.findall(rf"<{tag}>(.*?)</{tag}>", html, flags=re.S):
@@ -229,6 +231,8 @@ Troque o valor correspondente em `script-src` e `style-src` na `<meta http-equiv
 - Teste sempre com `python3 -m http.server` antes de enviar: a página precisa carregar formatada e o link `wa.me` precisa aparecer ao digitar um número.
 
 ## 🔒 Privacidade
+
+A [Política de Privacidade e Termos de Uso](https://zap.gerivan.me/privacidade.html) completa está no site (link **Privacidade e Termos** no menu) e no arquivo [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md). Em resumo:
 
 - Nenhum número é enviado para servidor: a validação e o link são gerados no navegador.
 - Sem cookies, sem `localStorage`, sem analytics, sem fontes ou scripts de terceiros. A CSP impede até o próprio site de fazer requisições.
@@ -255,6 +259,7 @@ Troque o valor correspondente em `script-src` e `style-src` na `<meta http-equiv
 | [`ZAPDIRECTCALCULATION.md`](ZAPDIRECTCALCULATION.md) | Metodologia de cálculo: limpeza dos dígitos, `+` e `00`, DDI, regras de DDD e nono dígito, limite E.164, formatação, link `wa.me` e codificação da mensagem |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Como contribuir: ambiente, padrões de código, CSP por hash, visual e testes |
 | [`SECURITY.md`](SECURITY.md) | Como relatar vulnerabilidades e o modelo de segurança |
+| [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md) | Política de Privacidade e Termos de Uso (LGPD), também publicada em [zap.gerivan.me/privacidade.html](https://zap.gerivan.me/privacidade.html) |
 | [Modelos de *issue*](https://github.com/gerivanc/ZapDirect/issues/new/choose) | Relato de bug e sugestão ou melhoria |
 
 ## 🤝 Contribuindo

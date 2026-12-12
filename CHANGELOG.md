@@ -10,11 +10,18 @@ Todas as mudanças relevantes do 📱 **ZapDirect** ficam registradas neste arqu
 ## [Unreleased]
 
 ### Added
+- **Política de Privacidade e Termos de Uso**: página própria `docs/privacidade.html` (sem JavaScript, CSP com hash do CSS), com link **Privacidade e Termos** no menu superior e no rodapé do site, entrada no `sitemap.xml` e o mesmo texto em `PRIVACIDADE-E-TERMOS.md` na raiz. Texto original, escrito a partir do funcionamento real do app e da LGPD.
 - **`RELEASE.md`**: notas da versão 1.0.0, com requisitos, uso, instalação local, instalação como app e o roteiro para publicar uma nova versão.
 - **`CHANGELOG.md`**: este histórico, incluindo as etapas de pré-lançamento.
 - **`CONTRIBUTING.md`**: ambiente, padrões de código, regras da CSP com hash, diretrizes visuais, testes manuais e fluxo de pull request.
 - **`ZAPDIRECTCALCULATION.md`**: a metodologia de todos os cálculos do app (limpeza dos dígitos, prefixos `+` e `00`, DDI, regras brasileiras de DDD e nono dígito, limite E.164, formatação de exibição, link `wa.me` e codificação da mensagem), com exemplos gerados pela própria função `analyze()` do `docs/index.html`.
 - **Modelos de *issue*** em `.github/ISSUE_TEMPLATE/`: `bug_report.md` (relato de bug), `issue_template.md` (sugestão ou melhoria) e `config.yml` (desativa *issue* em branco e aponta segurança para o relato privado).
+
+### Changed
+- **Menu superior**: os itens não quebram mais em duas linhas; abaixo de 1120 px o menu vira o botão ☰.
+
+### Fixed
+- O link **GitHub** do menu, que deveria aparecer só no celular, também aparecia no desktop ao lado do botão **Ver no GitHub**.
 
 ### Changed
 - **`README.md` reescrito** para descrever o site publicado: banner com o `og-image.png`, *badges*, sumário, “O que é”, “O problema que ele resolve”, regras de validação, estrutura completa de `docs/`, seção de segurança do front-end e o passo a passo para recalcular os hashes da CSP.
